@@ -147,3 +147,16 @@ can be changed using
 before example block.
 ==========================
 
+.Optional Title
+[NOTE]
+===============================
+*NOTE* Block
+
+Use: multi-paragraph notes.
+===============================
+
+////
+*Comment* block
+
+Use: hide comments
+////
