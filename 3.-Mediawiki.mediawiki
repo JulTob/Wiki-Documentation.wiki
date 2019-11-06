@@ -1,0 +1,148 @@
+''italic''
+
+'''bold'''
+
+'''''bold & italic'''''
+
+<nowiki>no ''markup''</nowiki>
+
+
+= Level 1 =
+Text before
+----
+Text after
+
+== Level 2 ==
+
+=== Level 3 ===
+
+==== Level 4 ====
+
+===== Level 5 =====
+
+====== Level 6 ======
+
+
+* Start each line
+* with an [[Wikipedia:asterisk|asterisk]] (*).
+** More asterisks give deeper
+*** and deeper levels.
+* Line breaks <br />don't break levels.
+*** But jumping levels creates empty space.
+Any other start ends the list.
+
+* combine bullet list
+** with definition 
+::- definition
+** creates empty space
+
+* combine bullet list
+** with definition 
+*:- definition
+** without empty spaces
+
+*bullet list
+:- definition
+:* sublist that doesn't create empty
+:* spaces after definition
+
+# Start each line
+# with a [[Wikipedia:Number_sign|number sign]] (#).
+## More number signs give deeper
+### and deeper
+### levels.
+# Line breaks <br />don't break levels.
+### But jumping levels creates empty space.
+# Blank lines
+
+# end the list and start another.
+Any other start also
+ends the list.
+
+;item 1
+: definition 1
+;item 2
+: definition 2-1
+: definition 2-2
+
+: Single indent
+:: Double indent
+::::: Multiple indent
+
+# one
+# two
+#* two point one
+#* two point two
+# three
+#; three item one
+#: three def one
+# four
+#: four def one
+#: this looks like a continuation
+#: and is often used
+#: instead <br />of <nowiki><br /></nowiki>
+# five
+## five sub 1
+### five sub 1 sub 1
+## five sub 2
+
+Start each line with a space.
+ Text is '''preformatted''' and
+ ''markups'' '''''can''''' be done.
+
+
+
+<nowiki>Start with a space in the first column,
+(before the <nowiki>).
+
+Then your block format will be
+    maintained.
+
+This is good for copying in code blocks:
+
+def function():
+    """documentation string"""
+
+    if True:
+        print True
+    else:
+        print False</nowiki>
+
+
+
+
+<ins>Inserted</ins>
+
+or
+
+<u>Underline</u>
+
+<s>Strike-through</s>
+
+or
+
+<del>Deleted</del>
+
+<code>Source code</code>
+
+or
+
+<code>Fixed width text</code>
+
+Text before
+<blockquote>Blockquote</blockquote>
+Text after
+
+<q>This is a quotation</q>
+
+<!-- This is a comment -->
+Comments are visible only 
+in the edit zone.
+
+<pre>Text is '''preformatted''' and 
+''markups'' '''''cannot''''' be done</pre>
+
+<pre style="color: red">Text is '''preformatted''' 
+with a style and 
+''markups'' '''''cannot''''' be done
+</pre>
