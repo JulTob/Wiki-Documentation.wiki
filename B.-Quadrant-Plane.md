@@ -29,3 +29,20 @@ quadrantChart
   classDef class2 color: #908342, radius : 10, stroke-color: #310085, stroke-width: 10px
   classDef class3 color: #f00fff, radius : 10
 ```
+```mermaid
+%%{init: {"quadrantChart": {"chartWidth": 500, "chartHeight": 500}, "themeVariables": {"quadrant1Fill": "#5abf5f","quadrant2Fill": "#24bda8","quadrant3Fill": "red","quadrant4Fill": "#bd5e24","quadrantTitleFill": "green", "quadrantPointFill": "black", "quadrantPointTextFill": "black", "quadrant1TextFill": "white", "quadrant2TextFill": "white", "quadrant3TextFill": "white", "quadrant4TextFill": "white"} }}%%
+quadrantChart
+    title Quadrant Diagram
+    x-axis first on x --> second on x
+    y-axis first on y --> second on y
+    quadrant-1 Top right
+    quadrant-2 Top left
+    quadrant-3 Bottom left
+    quadrant-4 Bottom right
+    Dot1: [0.3, 0.7]
+    Dot2: [0.6, 0.2]
+    Dot3: [0.8, 0.9]
+    Dot4: [0.2, 0.4]
+    Dot5: [0.5, 0.1]
+    Dot6: [0.1, 0.3]
+```
