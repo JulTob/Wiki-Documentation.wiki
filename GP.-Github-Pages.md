@@ -9,75 +9,139 @@ A simple, beginner-friendly guide.
 - [ ] Click Save.
 ---
 
-## 🌟 **Step 2: Create a Simple HTML Page (if you don't have one yet)**
+## ✅ **Step 2: Prepare the `docs` folder structure**
 
-- If your project already has a `README.md`, that's okay.
-- But to have a proper webpage, you'll want an HTML file:
-  
-  - Click the "**Add file**" button (near the top right).
-  - Select "**Create new file**".
-  - Name this file exactly:
-  
-  ```
-  index.html
-  ```
-  
-- Inside the file, add something simple like:
-  
+Your repository should look like this:
+
+```shell
+your-repo/
+└── docs/
+    ├── index.html
+    ├── sidebar.md   (your menu file)
+    ├── README.md    (homepage content)
+    ├── custom.css   (optional styling)
+    └── Introduction.md (example extra page)
+```
+
+> **Note:** We ended up using `sidebar.md` (without underscore) to match configuration.
+
+---
+
+## ✅ **Step 3: Setup your Docsify Blueprint (`index.html`)**
+
+Paste this code exactly into your `index.html`:
+
 ```html
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>My GitHub Page!</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-    <p>This is my GitHub Page 😊</p>
-  </body>
+<head>
+  <title>Your Site Title</title>
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/buble.css">
+  <link rel="stylesheet" href="custom.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.$docsify = {
+      loadSidebar: 'sidebar.md',  // we explicitly use "sidebar.md"
+      auto2top: true,
+      name: 'Your Site Name',
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
+</body>
 </html>
 ```
 
-- Scroll down and click "**Commit new file**" (the green button).
-
 ---
 
-## 🚀 **Step 3: Turn on GitHub Pages**
+## ✅ **Step 4: Add your Sidebar Menu (`sidebar.md`)**
 
-- In your repository, find and click "**Settings**" at the top (near "Code", "Issues", etc.).
-- On the left side, you'll see "**Pages**". Click on it.
-- Under "**Build and deployment**":
-  - Change "**Source**" from "**None**" to "**Deploy from a branch**".
-  - Under "**Branch**," select "**main**" (or "**master**" if that's what your repository uses).
-  - Make sure the folder says "**/(root)**".
-- Click "**Save**".
+In your `sidebar.md`, create links clearly like this:
 
----
-
-## ⏳ **Step 4: Wait a Little Bit**
-
-- GitHub is now turning your page live!
-- Wait for about **1-2 minutes**.
-
----
-
-## 🎉 **Step 5: Visit Your GitHub Page**
-
-- Refresh the "**Pages**" settings page.
-- At the top, you'll see something like:
-  
-```
-Your site is live at https://username.github.io/your-repo-name/
+```markdown
+- [🏠 Home](README.md)
+- [Introduction](Introduction.md)
+- [Tomato & Cheese](TomatoCheese.md)
+- [Pineapple](Ananas.md)
 ```
 
-- Click on the link and **TA-DA! 🎈** you have your GitHub Page!
+> Add more pages easily by adding links here.
 
 ---
 
-## 🔄 **Step 6: Make Changes (Optional)**
+## ✅ **Step 5: Write Content (Markdown files)**
 
-- If you want to make changes later, just edit your `index.html` file again in GitHub.
-- Click "**Commit changes**," and your website will update automatically in 1–2 minutes.
+Create files like `README.md` (homepage):
+
+```markdown
+# Welcome to MyPizzaPage
+
+This page is about pizza toppings.
+
+Enjoy exploring!
+```
+
+And additional pages like `Introduction.md`:
+
+```markdown
+# Introduction
+
+Ada is a safe for chefs to use pineapple? After the recent riots, we'll explore...
+```
 
 ---
 
-✨ **You're done!** You now have your own GitHub Page! Congrats, you're no longer a noob! 🥳
+## ✅ **Step 6: Optional Custom CSS**
+
+Create a file called `custom.css` in your docs:
+
+```css
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fafafa;
+}
+
+h1, h2 {
+  color: #336699;
+}
+```
+
+---
+
+## ✅ **Step 7: Push Changes to GitHub**
+
+Commit your changes and push them:
+
+```bash
+git add .
+git commit -m "My Docsify site"
+git push origin main
+```
+
+---
+
+## ✅ **Step 8: Visit Your New Website**
+
+Wait about 1-2 minutes, then visit your GitHub Page at:
+
+```
+https://<your-username>.github.io/<your-repo-name>/
+```
+
+Enjoy your brand-new Docsify site! 🎉
+
+---
+
+## 🔑 **Final Result:**
+
+You now have:
+
+- ✅ A beautiful, easy-to-maintain Docsify site
+- ✅ Automatically generated sidebar menus
+- ✅ Easy Markdown editing
+- ✅ Ability to embed HTML or CSS whenever you want
+
+**Done!** Your site is live and looks great!
+
+✨ **Congratulations!** You did it!
