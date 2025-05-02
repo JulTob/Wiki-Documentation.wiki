@@ -1,11 +1,12 @@
+# 🚩 How to Easily Build a GitHub Pages Site with Docsify
 
+A simple, beginner-friendly guide.
 
-## 🐙 **Step 1: Go to Your GitHub Repository**
-
-- **Open** your web browser and go to [[github.com](https://github.com/)](https://github.com).
-- **Log in** to your account.
-- Click on your existing repository (your project).
-
+## ✅ Step 1: Create your Repository and Set Up GitHub Pages
+- [x] On GitHub, create or select an existing repository.
+- [x] Go to Settings → Pages.
+- [x] Set "Branch" to main and select `/docs` as your folder.
+- [ ] Click Save.
 ---
 
 ## 🌟 **Step 2: Create a Simple HTML Page (if you don't have one yet)**
