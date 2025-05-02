@@ -99,11 +99,23 @@ Create a file called `custom.css` in your docs:
 ```css
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #fafafa;
 }
 
 h1, h2 {
-  color: #336699;
+  border-left: 4px solid #0b6e4f; /* Safety-green color */
+  padding-left: 10px;
+}
+
+.sidebar {
+  background-color: Electric; /* calm, safe background */
+}
+
+.sidebar ul li a {
+  color: Electric; /* deep, stable green */
+}
+
+.sidebar ul li a:hover {
+  background-color: ElectricBlue;
 }
 ```
 
