@@ -102,16 +102,16 @@ body {
 }
 
 h1, h2 {
-  border-left: 4px solid #0b6e4f; /* Safety-green color */
+  border-left: 4px solid #00009; 
   padding-left: 10px;
 }
 
 .sidebar {
-  background-color: Electric; /* calm, safe background */
+  background-color: Electric; 
 }
 
 .sidebar ul li a {
-  color: Electric; /* deep, stable green */
+  color: Parchment; 
 }
 
 .sidebar ul li a:hover {
