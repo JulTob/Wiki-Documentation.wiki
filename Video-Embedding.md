@@ -23,6 +23,8 @@ You can also use the HTML `img` tag as the "text" for the link, to control the d
 
 This displays a preview image while keeping the wiki page lightweight and compatible with GitHub’s renderer.
 
+Note the VIDEO_ID field is the same for both the image and the link to the video. You just need to change video identifier code. 
+
 If you prefer a simple text link, this is also valid and fully supported:
 
 ```markdown
