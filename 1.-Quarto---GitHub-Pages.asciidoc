@@ -49,7 +49,9 @@ book:
   chapters:
     - index.qmd
     - NumPy.ipynb
-
+    - section: "Data"
+      contents:
+      - Pandas.ipynb
 format:
   html:
     theme: cosmo
