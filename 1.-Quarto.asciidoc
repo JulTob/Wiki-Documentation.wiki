@@ -1,0 +1,316 @@
+# 🏵 Quarto + GitHub Pages — Beginner Cheat Sheet
+
+---
+
+# 🔰 Goal
+
+Turn a GitHub repo into a:
+
+* 📚 book / wiki-style site
+* 🧠 with explanations + notebooks
+* 🌐 deployed automatically via GitHub Pages
+
+---
+
+# ⚙️ System Architecture (mental model)
+
+```text
+repo (Quarto project)
+  ↓
+GitHub Actions (build)
+  ↓
+Quarto (render → HTML)
+  ↓
+GitHub Pages (host)
+```
+
+---
+
+# 🥇 Step 1 — Create the project core
+
+## Required files
+
+```text
+_quarto.yml
+index.qmd
+```
+
+---
+
+## `_quarto.yml` (minimal working)
+
+```yaml
+project:
+  type: book
+
+book:
+  title: "Life of Python"
+  author: "Julio Toboso"
+  chapters:
+    - index.qmd
+    - NumPy.ipynb
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  execute-notebooks: freeze
+```
+
+---
+
+## `index.qmd`
+
+```markdown
+---
+title: "Welcome"
+---
+
+# Life of Python
+
+This is the entry point of the book.
+```
+
+---
+
+# 🧩 Step 2 — Add content
+
+## Option A — Text page
+
+```text
+chapter.qmd
+```
+
+## Option B — Notebook page
+
+```text
+NumPy.ipynb
+```
+
+👉 Important:
+
+```yaml
+book:
+  chapters:
+    - index.qmd
+    - NumPy.ipynb
+```
+
+If it’s not listed → it doesn’t exist in the site.
+
+---
+
+# ⚙️ Step 3 — GitHub Actions (build + deploy)
+
+## Location
+
+```text
+.github/workflows/book.yml
+```
+
+---
+
+## Minimal working workflow
+
+```yaml
+name: Quarto Book
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - run: quarto render
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/deploy-pages@v4
+```
+
+---
+
+# 🌐 Step 4 — Enable GitHub Pages
+
+Go to:
+
+```text
+Settings → Pages
+```
+
+Set:
+
+```text
+Source = GitHub Actions
+```
+
+---
+
+# 🔍 Step 5 — Verify it works
+
+## 1. Check Actions tab
+
+```text
+Actions → latest run → Status = Success ✅
+```
+
+---
+
+## 2. Open site
+
+```text
+https://<username>.github.io/<repo>/
+```
+
+Example:
+
+```text
+https://jultob.github.io/Python/
+```
+
+---
+
+## 3. Confirm:
+
+* index page loads ✅
+* sidebar appears ✅
+* notebook page renders ✅
+
+---
+
+# ⚠️ Common mistakes
+
+## ❌ Nothing happens
+
+```yaml
+branches: [main]
+```
+
+but repo uses:
+
+```text
+master
+```
+
+👉 Fix the branch name
+
+---
+
+## ❌ Notebook not visible
+
+Not in `_quarto.yml`:
+
+```yaml
+- NumPy.ipynb
+```
+
+---
+
+## ❌ Notebook breaks build
+
+Use:
+
+```yaml
+execute:
+  execute-notebooks: freeze
+```
+
+---
+
+## ❌ Empty site
+
+Missing:
+
+```text
+index.qmd
+```
+
+---
+
+# 🧠 Design strategy (important)
+
+## Best structure
+
+```text
+.qmd → explanation
+.ipynb → examples
+```
+
+---
+
+## Pattern
+
+```text
+concept → explanation → notebook → exercises
+```
+
+---
+
+# 🪄 Next steps (after it works)
+
+* Add folders:
+
+  ```text
+  basics/
+  examples/
+  math/
+  ```
+* Split content into chapters
+* Add diagrams (SVG / HTML)
+* Add cross-links
+
+---
+
+# ☯️ Key idea
+
+Quarto is not:
+
+```text
+"a folder of files"
+```
+
+It is:
+
+```text
+"a structured publication system"
+```
+
+---
+
+# 🏁 Minimal success definition
+
+You are done when:
+
+```text
+index.qmd → visible
+NumPy.ipynb → clickable + rendered
+GitHub Actions → green
+```
+
+---
+
+# 💡 One-line summary
+
+👉 “Define structure in `_quarto.yml`, render with Actions, serve with Pages.”
