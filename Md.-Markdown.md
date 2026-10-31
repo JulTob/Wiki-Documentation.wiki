@@ -14,3 +14,14 @@
 
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
+
+
+# Collapsed sections
+For questions, hiding the answers
+
+<details>
+<summary>My top THINGS-TO-RANK</summary>
+
+YOUR TABLE
+
+</details>
